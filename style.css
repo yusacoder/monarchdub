@@ -1,4 +1,3 @@
-
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap');
 
 :root {
@@ -10,6 +9,8 @@
     --accent-2: #8e7cff;
     --accent-soft: #eeecff;
     --teal: #17c3a2;
+    --discord: #5865F2;
+    --discord-dark: #4752C4;
     --glass-bg: rgba(255, 255, 255, .75);
     --glass-border: rgba(255, 255, 255, .6);
     --glass-shadow: 0 10px 30px rgba(35, 30, 80, .08);
@@ -121,6 +122,13 @@ a {
 .discord-join:hover .discord-icon {
     background: #4752C4;
     transform: translateY(-2px);
+}
+
+.discord-join:focus-visible,
+.btn-discord:focus-visible {
+    outline: 2px solid var(--discord);
+    outline-offset: 4px;
+    border-radius: var(--radius-sm);
 }
 
 .hero {
@@ -321,8 +329,84 @@ a {
     font-size: 13px;
 }
 
+/* Discord topluluk kartı */
+.discord-section {
+    padding: 0 0 35px;
+}
+
+.discord-card {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    padding: 40px;
+    background:
+        linear-gradient(135deg, rgba(88,101,242,.08), rgba(88,101,242,.02) 60%),
+        var(--glass-bg);
+    border-color: rgba(88,101,242,.18);
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.discord-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 35px rgba(88,101,242,.14);
+}
+
+.discord-card-logo {
+    flex-shrink: 0;
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--discord);
+    color: #fff;
+    border-radius: var(--radius-md);
+    box-shadow: 0 6px 16px rgba(88,101,242,.28);
+}
+
+.discord-card-logo svg {
+    width: 36px;
+    height: 36px;
+}
+
+.discord-card-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.eyebrow-discord {
+    color: var(--discord);
+}
+
+.discord-card h2 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 27px;
+    letter-spacing: -.7px;
+}
+
+.discord-card p {
+    max-width: 590px;
+    color: var(--ink-soft);
+    font-size: 13.5px;
+    margin-top: 12px;
+    line-height: 1.8;
+}
+
+.btn-discord {
+    flex-shrink: 0;
+    color: #fff;
+    background: var(--discord);
+    box-shadow: 0 4px 14px rgba(88,101,242,.25);
+}
+
+.btn-discord:hover {
+    background: var(--discord-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(88,101,242,.3);
+}
+
 .join-section {
-    padding: 35px 0 85px;
+    padding: 0 0 85px;
 }
 
 .join-card {
@@ -358,6 +442,20 @@ footer {
     border-top: 1px solid rgba(0,0,0,.06);
     color: var(--ink-faint);
     font-size: 12px;
+}
+
+@media (max-width: 1000px) {
+    .discord-card {
+        flex-wrap: wrap;
+    }
+
+    .discord-card-text {
+        flex-basis: calc(100% - 92px);
+    }
+
+    .btn-discord {
+        margin-left: 92px;
+    }
 }
 
 @media (max-width: 850px) {
@@ -449,6 +547,32 @@ footer {
         font-size: 26px;
     }
 
+    .discord-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        padding: 25px;
+    }
+
+    .discord-card-logo {
+        width: 52px;
+        height: 52px;
+    }
+
+    .discord-card-logo svg {
+        width: 30px;
+        height: 30px;
+    }
+
+    .discord-card h2 {
+        font-size: 23px;
+    }
+
+    .btn-discord {
+        width: 100%;
+        margin-left: 0;
+    }
+
     .join-card {
         flex-direction: column;
         align-items: flex-start;
@@ -476,5 +600,19 @@ footer {
     .discord-icon {
         width: 27px;
         height: 27px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .discord-card,
+    .btn-discord,
+    .discord-icon {
+        transition: none;
+    }
+
+    .discord-card:hover,
+    .btn-discord:hover,
+    .discord-join:hover .discord-icon {
+        transform: none;
     }
 }

@@ -332,3 +332,55 @@ footer {
 
     footer { flex-direction: column; text-align: center; }
 }
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.discord-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 10px 16px;
+    background: #5865F2;
+    color: #fff;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .25s ease;
+    white-space: nowrap;
+}
+
+.discord-link svg {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+}
+
+.discord-link:hover {
+    background: #4752C4;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 16px rgba(88, 101, 242, .25);
+}
+
+.footer-discord {
+    padding: 9px 14px;
+}
+
+@media (max-width: 600px) {
+    .header-right {
+        gap: 10px;
+    }
+
+    .header-label {
+        display: none;
+    }
+
+    .discord-link {
+        padding: 9px 11px;
+        font-size: 11px;
+    }
+}

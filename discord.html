@@ -4,15 +4,73 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="refresh" content="0; url=https://discord.gg/EAPPVXEM">
-    <title>Monarch Dublaj | Discord'a Yönlendiriliyorsunuz</title>
-
-    <script>
-        window.location.replace("https://discord.gg/EAPPVXEM");
-    </script>
+    <meta name="theme-color" content="#111111">
+    <title>Monarch Dublaj | Discord</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <p>Discord sunucusuna yönlendiriliyorsunuz...</p>
-    <a href="https://discord.gg/EAPPVXEM">Yönlendirme gerçekleşmezse buraya tıklayın.</a>
+
+    <main class="redirect-container">
+
+        <div class="discord-icon">
+            <img src="https://cdn.simpleicons.org/discord/FFFFFF"
+                 alt="Discord">
+        </div>
+
+        <h1>Monarch Dublaj</h1>
+
+        <p>
+            Discord topluluğumuza katılmak için aşağıdaki
+            bağlantıyı kullanabilirsin.
+        </p>
+
+        <div class="invite-link">
+            <span id="inviteLink">https://discord.gg/EAPPVXEM</span>
+        </div>
+
+        <button id="copyButton" onclick="copyInvite()">
+            Davet Bağlantısını Kopyala
+        </button>
+
+        <a class="discord-button"
+           href="https://discord.gg/EAPPVXEM"
+           target="_blank"
+           rel="noopener noreferrer">
+            Discord'da Aç
+        </a>
+
+        <span id="copyMessage" aria-live="polite"></span>
+
+        <footer>
+            © 2026 Monarch Dublaj
+        </footer>
+
+    </main>
+
+    <script>
+        const invite = "https://discord.gg/EAPPVXEM";
+
+        async function copyInvite() {
+            const message = document.getElementById("copyMessage");
+
+            try {
+                await navigator.clipboard.writeText(invite);
+                message.textContent = "Bağlantı kopyalandı!";
+            } catch (error) {
+                const input = document.createElement("textarea");
+                input.value = invite;
+                document.body.appendChild(input);
+                input.select();
+
+                const copied = document.execCommand("copy");
+                input.remove();
+
+                message.textContent = copied
+                    ? "Bağlantı kopyalandı!"
+                    : "Kopyalanamadı. Bağlantıyı elle kopyalayabilirsin.";
+            }
+        }
+    </script>
+
 </body>
 </html>
